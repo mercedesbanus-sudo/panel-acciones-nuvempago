@@ -68,19 +68,20 @@ tr:hover td { background: #fafbff; }
 
 <h1>Métricas Bank Transfer Pago Nube</h1>
 <p style="font-size:13px;font-weight:700;color:#4361ee;margin-bottom:4px;letter-spacing:.3px">Bind</p>
-<p class="subtitle">Fuente: Conciliaciones BT (archivos mensuales ago–nov) · pestaña BIND · 1/8–30/11 · 1.073.926 transacciones</p>
+<p class="subtitle">Fuente: Conciliaciones BT (archivos mensuales ago–dic) · pestaña BIND · 1/8–1/12 · 1.086.918 transacciones</p>
 
 <div class="toolbar">
 <label>Desde</label>
 <input type="date" id="dateFrom" value="2026-08-01">
 <label>Hasta</label>
-<input type="date" id="dateTo" value="2026-11-30">
+<input type="date" id="dateTo" value="2026-12-01">
 <button class="btn" onclick="render()">Aplicar</button>
-<button class="btn-sm" onclick="setRange('all')">Todo (ago–nov)</button>
+<button class="btn-sm" onclick="setRange('all')">Todo (ago–dic)</button>
 <button class="btn-sm" onclick="setRange('08')">Agosto</button>
 <button class="btn-sm" onclick="setRange('09')">Septiembre</button>
 <button class="btn-sm" onclick="setRange('10')">Octubre</button>
 <button class="btn-sm" onclick="setRange('11')">Noviembre</button>
+<button class="btn-sm" onclick="setRange('12')">Diciembre</button>
 <span id="range-label"></span>
 </div>
 
@@ -89,7 +90,7 @@ tr:hover td { background: #fafbff; }
 <div style="border-top:2px solid #e2e8f0;margin:32px 0 20px"></div>
 
 <p style="font-size:13px;font-weight:700;color:#4361ee;margin-bottom:4px;letter-spacing:.3px">Comercio</p>
-<p class="subtitle">Fuente: Conciliaciones BT (archivos mensuales ago–nov) · pestaña Comercio · 21/8–30/11 · 71.896 transacciones</p>
+<p class="subtitle">Fuente: Conciliaciones BT (archivos mensuales ago–dic) · pestaña Comercio · 21/8–1/12 · 72.372 transacciones</p>
 <div id="panel-comercio"></div>
 
 <script>
@@ -215,7 +216,8 @@ const BIND_DATA = [
 ["2026-11-26",4180,186,1,1],
 ["2026-11-28",9752,297,0,1],
 ["2026-11-29",11367,333,1,1],
-["2026-11-30",12844,484,4,1]
+["2026-11-30",12844,484,4,1],
+["2026-12-01",12570,406,13,3]
 ];
 
 const COMERCIO_DATA = [
@@ -285,7 +287,8 @@ const COMERCIO_DATA = [
 ["2026-11-25",867,32,0,0],
 ["2026-11-26",9371,282,1,4],
 ["2026-11-27",705,13,0,0],
-["2026-11-30",1536,30,1,0]
+["2026-11-30",1536,30,1,0],
+["2026-12-01",460,16,0,0]
 ];
 
 const CATS = [
@@ -301,7 +304,7 @@ function fmtDate(s) { const p=s.split('-'); return `${p[2]}/${p[1]}`; }
 
 function setRange(r) {
 const lastDate = [BIND_DATA[BIND_DATA.length-1][0], COMERCIO_DATA[COMERCIO_DATA.length-1][0]].sort().pop();
-const ends = {'08':'2026-08-31','09':'2026-09-30','10':'2026-10-31','11':lastDate};
+const ends = {'08':'2026-08-31','09':'2026-09-30','10':'2026-10-31','11':'2026-11-30','12':lastDate};
 let from='2026-08-01', to=lastDate;
 if (ends[r]) { from = `2026-${r}-01`; to = ends[r] > lastDate ? lastDate : ends[r]; }
 document.getElementById('dateFrom').value=from; document.getElementById('dateTo').value=to;
