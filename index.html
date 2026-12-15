@@ -68,13 +68,13 @@ tr:hover td { background: #fafbff; }
 
 <h1>Métricas Bank Transfer Pago Nube</h1>
 <p style="font-size:13px;font-weight:700;color:#4361ee;margin-bottom:4px;letter-spacing:.3px">Bind</p>
-<p class="subtitle">Fuente: Conciliaciones BT (archivos mensuales ago–dic) · pestaña BIND · 1/8–1/12 · 1.086.918 transacciones</p>
+<p class="subtitle">Fuente: Conciliaciones BT (archivos mensuales ago–dic) · pestaña BIND · 1/8–11/12 · 1.205.830 transacciones</p>
 
 <div class="toolbar">
 <label>Desde</label>
 <input type="date" id="dateFrom" value="2026-08-01">
 <label>Hasta</label>
-<input type="date" id="dateTo" value="2026-12-01">
+<input type="date" id="dateTo" value="2026-12-11">
 <button class="btn" onclick="render()">Aplicar</button>
 <button class="btn-sm" onclick="setRange('all')">Todo (ago–dic)</button>
 <button class="btn-sm" onclick="setRange('08')">Agosto</button>
@@ -90,7 +90,7 @@ tr:hover td { background: #fafbff; }
 <div style="border-top:2px solid #e2e8f0;margin:32px 0 20px"></div>
 
 <p style="font-size:13px;font-weight:700;color:#4361ee;margin-bottom:4px;letter-spacing:.3px">Comercio</p>
-<p class="subtitle">Fuente: Conciliaciones BT (archivos mensuales ago–dic) · pestaña Comercio · 21/8–1/12 · 72.372 transacciones</p>
+<p class="subtitle">Fuente: Conciliaciones BT (archivos mensuales ago–dic) · pestaña Comercio · 21/8–11/12 · 76.942 transacciones</p>
 <div id="panel-comercio"></div>
 
 <script>
@@ -217,7 +217,17 @@ const BIND_DATA = [
 ["2026-11-28",9752,297,0,1],
 ["2026-11-29",11367,333,1,1],
 ["2026-11-30",12844,484,4,1],
-["2026-12-01",12570,406,13,3]
+["2026-12-01",12570,406,13,3],
+["2026-12-02",12563,396,13,3],
+["2026-12-03",11451,387,17,2],
+["2026-12-04",10859,377,17,3],
+["2026-12-05",9311,303,2,1],
+["2026-12-06",9666,265,3,2],
+["2026-12-07",11426,381,4,1],
+["2026-12-08",11458,338,6,0],
+["2026-12-09",13437,425,12,0],
+["2026-12-10",12791,415,10,2],
+["2026-12-11",12100,454,11,0]
 ];
 
 const COMERCIO_DATA = [
@@ -288,7 +298,13 @@ const COMERCIO_DATA = [
 ["2026-11-26",9371,282,1,4],
 ["2026-11-27",705,13,0,0],
 ["2026-11-30",1536,30,1,0],
-["2026-12-01",460,16,0,0]
+["2026-12-01",460,16,0,0],
+["2026-12-02",540,19,1,0],
+["2026-12-03",546,11,0,0],
+["2026-12-04",433,16,0,0],
+["2026-12-09",1967,68,8,0],
+["2026-12-10",433,9,1,0],
+["2026-12-11",495,16,7,0]
 ];
 
 const CATS = [
