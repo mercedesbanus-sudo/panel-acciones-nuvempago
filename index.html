@@ -68,13 +68,13 @@ tr:hover td { background: #fafbff; }
 
 <h1>Métricas Bank Transfer Pago Nube</h1>
 <p style="font-size:13px;font-weight:700;color:#4361ee;margin-bottom:4px;letter-spacing:.3px">Bind</p>
-<p class="subtitle">Fuente: Conciliaciones BT (archivos mensuales ago–dic) · pestaña BIND · 1/8–11/12 · 1.205.830 transacciones</p>
+<p class="subtitle">Fuente: Conciliaciones BT (archivos mensuales ago–dic) · pestaña BIND · 1/8–21/12 · 1.351.229 transacciones</p>
 
 <div class="toolbar">
 <label>Desde</label>
 <input type="date" id="dateFrom" value="2026-08-01">
 <label>Hasta</label>
-<input type="date" id="dateTo" value="2026-12-11">
+<input type="date" id="dateTo" value="2026-12-21">
 <button class="btn" onclick="render()">Aplicar</button>
 <button class="btn-sm" onclick="setRange('all')">Todo (ago–dic)</button>
 <button class="btn-sm" onclick="setRange('08')">Agosto</button>
@@ -90,7 +90,7 @@ tr:hover td { background: #fafbff; }
 <div style="border-top:2px solid #e2e8f0;margin:32px 0 20px"></div>
 
 <p style="font-size:13px;font-weight:700;color:#4361ee;margin-bottom:4px;letter-spacing:.3px">Comercio</p>
-<p class="subtitle">Fuente: Conciliaciones BT (archivos mensuales ago–dic) · pestaña Comercio · 21/8–11/12 · 76.942 transacciones</p>
+<p class="subtitle">Fuente: Conciliaciones BT (archivos mensuales ago–dic) · pestaña Comercio · 21/8–21/12 · 83.834 transacciones</p>
 <div id="panel-comercio"></div>
 
 <script>
@@ -227,7 +227,17 @@ const BIND_DATA = [
 ["2026-12-08",11458,338,6,0],
 ["2026-12-09",13437,425,12,0],
 ["2026-12-10",12791,415,10,2],
-["2026-12-11",12100,454,11,0]
+["2026-12-11",12100,454,11,0],
+["2026-12-12",10138,312,5,0],
+["2026-12-13",11572,301,3,0],
+["2026-12-14",15538,566,3,0],
+["2026-12-15",15683,492,8,2],
+["2026-12-16",15845,504,13,1],
+["2026-12-17",14957,490,24,2],
+["2026-12-18",15573,492,15,0],
+["2026-12-19",12399,420,2,3],
+["2026-12-20",12418,357,3,0],
+["2026-12-21",16654,586,16,2]
 ];
 
 const COMERCIO_DATA = [
@@ -304,7 +314,13 @@ const COMERCIO_DATA = [
 ["2026-12-04",433,16,0,0],
 ["2026-12-09",1967,68,8,0],
 ["2026-12-10",433,9,1,0],
-["2026-12-11",495,16,7,0]
+["2026-12-11",495,16,7,0],
+["2026-12-14",1307,24,0,0],
+["2026-12-15",737,21,0,0],
+["2026-12-16",684,17,0,1],
+["2026-12-17",720,25,1,1],
+["2026-12-18",631,18,0,0],
+["2026-12-21",2600,62,39,4]
 ];
 
 const CATS = [
@@ -375,7 +391,7 @@ return `<div class="card ${c.cls}">
 const tableRows = data.map(d => {
 const [date,aa,ar,ma,mr] = d;
 const tot = aa+ar+ma+mr;
-const isWeekend = [0,6].includes(new Date(date).getDay());
+const isWeekend = [0,6].includes(new Date(date + 'T12:00:00').getDay());
 const cell = (v, cb) => `<td>
 <div style="font-size:13px;font-weight:800;line-height:1.1">${pct(v,tot)}%</div>
 <div class="pct-bar" style="margin-top:3px"><div class="mini-bar"><div class="mini-fill ${cb}" style="width:${Math.min(parseFloat(pct(v,tot)),100)}%"></div></div></div>
